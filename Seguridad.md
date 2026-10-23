@@ -27,6 +27,16 @@ Si el servidor pertenece a un cliente, obtenga la autorización por escrito. Si 
 
 Probar un servidor sin autorización puede tener consecuencias legales y técnicas.
 
+## La prueba avanzada de sesión
+
+La [cadena de sesión avanzada](Cadena-de-sesion) es todavía más intrusiva que el escaneo normal:
+
+- Escribe ficheros de sesión en el servidor.
+- El check de LFI envía un marcador PHP y comprueba si se ejecuta.
+- Puede dejar rastros que no se limpian automáticamente.
+
+Úsela solo en entornos propios o con autorización por escrito, preferiblemente en pruebas o en una ventana de mantenimiento. El agente exige una confirmación adicional y no acepta listas de objetivos.
+
 ## Qué permisos tiene el agente
 
 El agente está diseñado para trabajar con permisos limitados:
@@ -73,6 +83,17 @@ Si el agente necesita una cabecera especial, evite pegarla en el chat. Tenga en 
 En Windows, el agente funciona a través de Git Bash. No hay `sudo` ni los registros habituales de PHP en `/var/log`, por lo que el triaje verá menos información que en Linux.
 
 Si Claude Code utiliza PowerShell sin Git Bash, los comandos internos del agente no podrán ejecutarse. Instale Git for Windows o utilice WSL.
+
+## Módulo de defensa
+
+Las reglas de defensa son opcionales:
+
+- No se instalan por defecto.
+- El perfil `alert` solo registra; `block` exige pedirlo.
+- Se verifican por commit y SHA-256, y fallan cerrado.
+- Solo escriben en `~/.local/share/php2shell-agent/vendor/rules/` o en el destino que se indique.
+- Nunca tocan `/etc` ni usan `sudo`.
+- Pueden dar falsos positivos; la regla de *chunked multipart* está excluida por defecto.
 
 ## Limitaciones
 
